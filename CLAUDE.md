@@ -15,6 +15,8 @@ Talk to him in plain language. He is a golfer, not a developer: short numbered s
 - `engine/`: copied from GolfTraining, plus Engine v2: `defineTest(spec)` for coach-built tests, `registerTest`, `stats()`. 37 checks: `cd engine && node --test "test/**/*.test.ts"`.
 - `docs/app-behavior.md`: shared session rules, still authoritative for the shot, timer, Final? and summary screens.
 
+- Page-by-page decisions live in `docs/coach-pages.md`. Read it before building any screen. Vocabulary: **test** = clickable game; **practice** = task checked off. Levels: Junior, High School, College, Pro.
+
 ## Build phases
 1. Engine v2 (done, except the 15 standard tests as definitions)
 2. Database: coach tables, `is_coach_of()` RLS, SQL tests
