@@ -13,8 +13,9 @@ Junior · High School · College · Pro. These replace Elite / +5 to 0 / 0 to 5 
 
 ## 1. Roster
 - Purpose: the coach sees at a glance whether assigned tasks are being completed. **No headline numbers** (no speed, distance control, putting or lag).
-- One row per player: name, level, last session, **done of assigned** (tests and practices together, for open assignments), and an **Overdue** count that stands out.
-- Sorted with the most overdue first. Tapping a player opens their profile, where the test numbers live.
+- One row per player: name, level, last session, and **done of assigned** (tests and practices together, for open assignments).
+- **No overdue concept.** Either the player did it or they did not. Players with the least done can sort to the top. (Due dates still show as plain information; confirm.)
+- Tapping a player opens their profile, where the test numbers live.
 - Latest submissions feed stays below the table.
 - No "no session in 5+ days" flag.
 
@@ -26,7 +27,7 @@ Junior · High School · College · Pro. These replace Elite / +5 to 0 / 0 to 5 
 
 ## 3. Assign
 - A coach assigns **practices** and **tests**, with players, title, due date, note, and templates.
-- Test lines carry a session count; practice lines carry optional minutes.
+- Test lines carry a session count. **Practices have no time estimate**, just a title (and optional instructions).
 - Practices and tests can both be built, made and customized by the coach.
 
 ## 4. Test library
@@ -34,9 +35,16 @@ Junior · High School · College · Pro. These replace Elite / +5 to 0 / 0 to 5 
 - (Open: do built-in tests appear here once a coach assigns one? Decide with tests.)
 
 ## 5. Test builder
-- Approved as in the prototype (name, card spec, section, buttons or number entry, shot count, Void, scoring, live phone preview). Needs a matching **practice builder**: title, instructions, minutes.
+- Approved as in the prototype (name, card spec, section, buttons or number entry, shot count, Void, scoring, live phone preview). Needs a matching **practice builder**: title and optional instructions (no minutes).
 
 ## Data consequences (for the database phase)
 - `practice` definitions owned by a coach, and `assignment_items.kind` = `test` or `practice`; completion is a check with a timestamp.
 - Test definitions owned by a coach; row-level security: only the owning coach sees and edits them.
 - Levels column uses the four new values.
+
+## 6. Player phone: Today (2026-12-14)
+- Today lists assignment **cards**: title, due, done of total with a bar. **No overdue section or tag.**
+- The **coach note shows only after the player opens an assignment.**
+- An opened assignment shows the note, then Tests (sessions done of assigned, Start button) and Practices (tap to check off, no minutes).
+- Bottom tabs: Today, Library, History, My numbers.
+- Preview: https://claude.ai/artifact/V2ZnPoFnjefyFA3a7kJuNk
