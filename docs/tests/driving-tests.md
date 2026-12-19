@@ -135,6 +135,8 @@ Tap test. Where the ball first lands against markers on a target line.
 **Trendline:** fairway % and big miss %, last 5 sessions of the same club, mode and numbers. Changing a number restarts the trendline and says so.
 
 ## B2. Curve test
+
+*Also used in Approach: the club picker lists the whole bag (see `approach-tests.md`).*
 Tap test. Can the player curve the ball on command, by the amount the goal calls for.
 
 **Start options (player):**

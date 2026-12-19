@@ -16,7 +16,7 @@ Talk to him in plain language. He is a golfer, not a developer: short numbered s
 - `docs/app-behavior.md`: shared session rules, still authoritative for the shot, timer, Final? and summary screens.
 
 - Page-by-page decisions live in `docs/coach-pages.md`. Read it before building any screen. Vocabulary: **test** = clickable game; **practice** = task checked off. Levels: Junior, High School, College, Pro (labels only).
-- **The coach sets pass/fail numbers per player per practice cycle**; levels never affect scoring. Test docs are in `docs/tests/` (start with its README); write the doc before building each test. The coach builder is the priority: `docs/tests/driving-tests.md` Part A is the spec for it (tap tests, number tests, presets, per-player numbers). Part B is placeholder until Timothy rewrites the standard tests.
+- **The coach sets pass/fail numbers per player per practice cycle**; levels never affect scoring. Test docs are in `docs/tests/` (start with its README); write the doc before building each test. The coach builder is the priority: `docs/tests/driving-tests.md` Part A is the spec for it (tap tests, number tests, presets, per-player numbers). Part B holds his standard driving tests. Approach tests and the bag chart: `docs/tests/approach-tests.md`.
 
 ## Build phases
 1. Engine v2 (done, except the 15 standard tests as definitions)

@@ -29,4 +29,4 @@ Buttons only, timer page, 1-second tap lock, no live score, Back, Void (ball-str
 | Section | Test | Doc |
 |---|---|---|
 | Driving | Builder rules and standard driving tests | `driving-tests.md` |
-| Approach | Distance Control | `approach-distance-control.md` (draft, on hold) |
+| Approach | Bag chart, Stock numbers, Curve test, Three speeds | `approach-tests.md` |
