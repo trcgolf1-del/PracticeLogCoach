@@ -49,3 +49,7 @@ Junior · High School · College · Pro. These replace Elite / +5 to 0 / 0 to 5 
 - An opened assignment shows the note, then Tests (sessions done of assigned, Start button) and Practices (tap to check off, no minutes).
 - Bottom tabs: Today, Library, History, My numbers.
 - Preview: https://claude.ai/artifact/V2ZnPoFnjefyFA3a7kJuNk
+
+## Update 2026-12-19
+- Players can edit their own test numbers as well as the coach; both see who last changed each one.
+- Voice-built tests: the coach speaks or types, an AI fills in the builder form, the coach confirms. Build the form builder first, voice on top. Needs a server-side AI key set by Timothy in Vercel.

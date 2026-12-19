@@ -34,7 +34,8 @@ Presented as one screen of sections in this order. Each section is one row of co
 | 6 | Result buttons | preset or custom, see A4 | 2 to 8 buttons | Corridor |
 | 7 | Strike button | toggle | adds **Fail (strike)**; counts as a fail and feeds History strike fail % | off |
 | 8 | Void button | toggle | allowed on ball-striking tests | on |
-| 9 | Conditions at Start | toggle | asks the player for **wind speed and direction** before Start (same lists as the personal Visual test) | off |
+| 9 | Start options | list of choices | choices the player makes at Start, each with its own options (for example **Mode: Indoor / Outdoor**, or **Source: Trackman / Foresight / Visual**). Each choice is part of the trendline | none |
+| 9b | Wind | toggle, tied to a mode | when a mode such as Outdoor is chosen, asks for **wind speed and direction** before Start (same lists as the personal Visual test) | off |
 | 10 | Scoring | choice, see A5 | count, points, or corridor percentages | follows the preset |
 | 11 | Goal | stepper | depends on scoring; shown to the player as the line to beat | none |
 
@@ -68,7 +69,7 @@ Three ways to set them, from fastest to most flexible:
 
 ## A6. Per-player numbers (practice cycle)
 - The builder shows each parameter with its default. On the **Assign** screen, and from the player's **Numbers** tab, the coach can override any parameter for one player ("Marcus: fairway 12 yd, goal fairway 60%").
-- Overrides are **effective-dated** and record who set them. The latest override is the player's current numbers for that test. Players see them on the start screen, read-only.
+- **Both the coach and the player can change these numbers** (decided 2026-12-19). Changes are **effective-dated** and record who set them and when; the latest one is the current number for that test. Both the coach and the player can see who last changed each number. The player sees them on the start screen and can change them there or in Settings.
 - Every dealt card stores the numbers in force at the time.
 
 ## A7. Number tests
@@ -102,34 +103,85 @@ Builds on `engine/src/spec.ts` (`TestSpec`, `defineTest`), which today supports 
 - `corridor` scoring and the corridor button preset (with `recordSide`).
 - `clubs`, `conditions` (wind) and `goal` on the spec; `goal` may be a pair for corridor %.
 - Number tests: `headline` (ceiling, peak, average), `fade`, wheel `min`/`max` from parameters rather than constants.
-- Parameter overrides per player: table `player_test_settings` (player, test key, parameter values, set by, effective from), and cards freeze the values used.
+- Parameter overrides per player: table `player_test_settings` (player, test key, parameter values, set by, effective from), and cards freeze the values used. Row-level security lets the player and their linked coach both write it.
+- **Start options** on a spec (named choices with options) that become part of the trendline key; wind required for a chosen mode.
+- **Per-card called shape** (draw or fade) dealt from a start option (Random, Draw, Fade), for the curve test.
+- **Per-source parameters**: one goal per measuring source (Trackman, Foresight, Visual), each with its own unit.
 - Tests: one worked session per scoring type with hand-checked numbers, as in the personal engine's checks.
 
 ---
 
-# Part B: standard driving tests (placeholder)
+# Part B: standard driving tests
 
-Replace with Timothy's rewritten tests. Until then, these are what the personal tests become when expressed in Part A, with the personal numbers as **defaults** (the coach overrides them per player).
+Designed with Timothy, 2026-12-19. Three tests. Everything marked *default* is a starting value that the coach **or the player** can change, per player.
 
-## B1. Corridor dispersion, read from a launch monitor
-- Tap test, preset Corridor, clubs Driver and 3-wood (separate trendlines), 7 shots, same card each shot, Void on, wind off.
-- Parameters: fairway half-width 15 yd, miss band 15 yd. Player reads **carry offline** from the monitor and taps the button the coach's widths imply (the card shows the cut-offs).
-- Scoring: corridor %. Goal: coach-set; defaults none.
-- Source: `driving/test-1-launch-monitor.md`, `driving/scoring.md`.
+## B1. Visual line test
+Tap test. Where the ball first lands against markers on a target line.
 
-## B2. Corridor dispersion, visual
-- Same as B1 but **wind speed and direction required** before Start, scored where the ball first lands against markers.
-- Compare B1 and B2 over time: the gap between them is the measurement (transfer).
-- Source: `driving/test-2-visual.md`.
+**Start options (player):** Club (Driver or 3-wood, separate trendlines) · Mode: **Indoor** or **Outdoor**. **Outdoor requires wind speed and direction** before Start (speed 0–5, 5–10, 10–15, 15+ mph; direction DW, DLR, DRL, LR, RL, ILR, IRL, I). Indoor asks for no wind.
 
-## B3. Speed
-- Number test, ball speed, Driver, 10 balls, wheel 170 to 200 by default, headline Ceiling, Void on, order kept.
-- Source: `driving/speed-test.md`.
+**Numbers (settings, per player; defaults):**
+| Setting | Default |
+|---|---|
+| Fairway width | 30 yd (15 yd either side of the target line) |
+| Miss band | 15 yd beyond each fairway edge; farther than that is a Big miss |
+| Shots per session | 7 (settable) |
+| Goal | optional: fairway % at least *x*, big miss % at most *y* |
 
----
+**Flow:** start screen shows the player's numbers in plain words and the markers to set → timer page → shots, one tap each → "Final?" → summary (fairway %, big miss %). Same screens and rules as the personal build.
+
+**Buttons:** Fairway · Miss L · Miss R · Big miss L · Big miss R · Void. Left and right recorded, never scored differently. Exactly on the fairway edge is a Fairway; exactly on the outer edge of the miss band is a Miss. Points for analysis only: +1 / 0 / −2.
+
+**Trendline:** fairway % and big miss %, last 5 sessions of the same club, mode and numbers. Changing a number restarts the trendline and says so.
+
+## B2. Curve test
+Tap test. Can the player curve the ball on command, by the amount the goal calls for.
+
+**Start options (player):**
+- **Source:** Trackman · Foresight · Visual
+- **Shape mode:** Random · Draw · Fade. Random deals draws and fades shuffled, half each (an odd count gets one extra at random). Draw and Fade deal every shot the same.
+- Club (coach-allowed clubs; default Driver)
+
+**Per source:**
+| Source | What the player reads | Goal (settable, per player) |
+|---|---|---|
+| Trackman | the **Curve** tile. **Trackman must be set to Normalized**; the start screen says so | curve in yards |
+| Foresight | **spin axis** in degrees | spin axis in degrees |
+| Visual | no number; the player judges by eye | curve in yards, as the coach or player decides what counts |
+
+A goal must be set for the chosen source before the first Start (no hidden default). Each source keeps its own goal.
+
+**Shots:** 10 per session (settable). Each card shows the called shape ("Fade") and the goal for the source ("at least 10 yd").
+
+**Pass rule:** the ball curved **in the called direction by at least the goal**. (Confirm: at least, or within a window.) Direction depends on handedness: a fade curves right-to-left for a left-hander; the player's handedness is on their profile and the card says "Fade" and not "right".
+
+**Buttons:** Pass · Fail (not enough) · Fail (wrong way) · Void. The app never presses a button from monitor data; the player reads the number and taps.
+
+**Scoring:** passes out of the shot count; the summary also shows draw and fade pass rates and counts of not enough and wrong way. **Goal** (coach or player): passes wanted.
+
+**Trendline:** score, last 5 sessions with the same source, shape mode, club and goal.
+
+## B3. Speed check
+Number test. Driver ball speed at maximum effort.
+
+- **Flow:** 10 balls at **max effort**, full swing in balance. After each ball the player reads ball speed and sets it on the **wheel, whole mph from 100 to 200**, then taps **Next**. Warm-up balls are not logged. Rest as long as needed.
+- **Wheel:** starts at the player's last entry (the goal on the first session) so the player scrolls a few mph, not a hundred.
+- **Order kept**; Back undoes the last entry; Void for a ball that did not count; "Final?" lets any ball be edited with the same wheel (no Void there); locked after Finalize.
+- **Numbers:** **Goal**, the one setting, on the **ceiling** (the average of the 3 fastest balls). Coach or player can change it.
+- **Summary:** ceiling, peak, average, fade (average of balls 6–10 minus balls 1–5), one decimal, with ceiling against the goal.
+- **Trendline:** ceiling, last 5 sessions.
+- Needs a monitor or radar that reports ball speed.
 
 # Open
-1. Does a coach see the player's raw sessions for number tests (every ball), or only the summary? (Roster and Sessions pages assume every shot.)
-2. Should a coach be able to copy a test from the library and edit the copy? (Likely yes; one tap.)
-3. Corridor with unequal sides (for a player with a one-way miss)? Not planned; confirm.
-4. Which other driving measures belong in presets beyond B1 to B3 (for example "hit the target line", "shape on command")?
+Assumed unless Timothy says otherwise:
+1. Curve pass rule is **at least the goal** in the called direction (not a window).
+2. Curve test defaults: 10 shots, driver; no default goal (must be set).
+3. Speed check goal is on the ceiling.
+4. Indoor mode is the same scoring as Outdoor, without wind.
+5. Player handedness is stored on the profile and used for draw and fade direction.
+6. Wording is **Big miss** (back from "Foul"), keeping the stored result values.
+
+Still open:
+7. Does a coach see every ball on the speed check, or only the summary?
+8. Copy-and-edit of a library test: assumed yes, one tap.
+9. Curve test: add a Fail (strike) button?

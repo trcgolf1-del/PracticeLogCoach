@@ -8,7 +8,7 @@ One doc per test, written before any code, same method as the personal Practice 
 - **Practice cycle:** the stretch of training the coach is currently working on with a player (for example "Pre-season block"). The coach can change a player's numbers at any time; that starts a new cycle for those numbers.
 - Settings are **frozen on every shot** when it is dealt (as in the personal app), so an old session is always scored under the numbers it was played with, and changing a number never rewrites history.
 - Coach-set numbers show on the player's start screen so the player sees what counts as a pass.
-- The player never edits these numbers.
+- **Both the coach and the player can change these numbers.** Every change records who made it and when, and both can see it.
 
 ## Every test doc has these sections
 1. What it tests
