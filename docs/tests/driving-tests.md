@@ -172,6 +172,7 @@ Number test. Driver ball speed at maximum effort.
 - **Numbers:** **Goal**, the one setting, on the **ceiling** (the average of the 3 fastest balls). Coach or player can change it.
 - **Summary:** ceiling, peak, average, fade (average of balls 6–10 minus balls 1–5), one decimal, with ceiling against the goal.
 - **Trendline:** ceiling, last 5 sessions.
+- **Coach view:** the coach sees the summary first; tapping it opens every ball (all 10 entries, in order, with any review edits).
 - Needs a monitor or radar that reports ball speed.
 
 # Open
@@ -183,7 +184,9 @@ Assumed unless Timothy says otherwise:
 5. Player handedness is stored on the profile and used for draw and fade direction.
 6. Wording is **Big miss** (back from "Foul"), keeping the stored result values.
 
+Decided 2026-12-19:
+7. Speed check: the coach sees the summary and can tap it to see every ball.
+9. Curve test has **no** Fail (strike) button (buttons stay Pass, Fail (not enough), Fail (wrong way), Void).
+
 Still open:
-7. Does a coach see every ball on the speed check, or only the summary?
 8. Copy-and-edit of a library test: assumed yes, one tap.
-9. Curve test: add a Fail (strike) button?
