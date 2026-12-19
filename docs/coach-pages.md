@@ -9,7 +9,7 @@ Prototype: https://claude.ai/artifact/CizQ6hEhLTMKwkMuvinZrp
 - Coaches build and customize both. Players only play and check off.
 
 ## Levels
-Junior · High School · College · Pro. These replace Elite / +5 to 0 / 0 to 5 / 5 to 10 from the consumer plan. Open: how standard tests are scored against each level (decide when we do tests).
+Junior · High School · College · Pro. These replace Elite / +5 to 0 / 0 to 5 / 5 to 10 from the consumer plan. **Levels are labels only and never change a score.** The coach sets each player's pass/fail numbers per test for the current practice cycle (see `docs/tests/README.md`).
 
 ## 1. Roster
 - Purpose: the coach sees at a glance whether assigned tasks are being completed. **No headline numbers** (no speed, distance control, putting or lag).
@@ -41,6 +41,7 @@ Junior · High School · College · Pro. These replace Elite / +5 to 0 / 0 to 5 
 - `practice` definitions owned by a coach, and `assignment_items.kind` = `test` or `practice`; completion is a check with a timestamp.
 - Test definitions owned by a coach; row-level security: only the owning coach sees and edits them.
 - Levels column uses the four new values.
+- `player_test_settings`: per player, per test, the coach's numbers (targets, window, goal), effective-dated with who set them; each dealt card freezes the numbers it used.
 
 ## 6. Player phone: Today (2026-12-14)
 - Today lists assignment **cards**: title, due, done of total with a bar. **No overdue section or tag.**
