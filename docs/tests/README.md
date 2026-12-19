@@ -28,4 +28,5 @@ Buttons only, timer page, 1-second tap lock, no live score, Back, Void (ball-str
 ## Tests
 | Section | Test | Doc |
 |---|---|---|
-| Approach | Distance Control | `approach-distance-control.md` |
+| Driving | Builder rules and standard driving tests | `driving-tests.md` |
+| Approach | Distance Control | `approach-distance-control.md` (draft, on hold) |
